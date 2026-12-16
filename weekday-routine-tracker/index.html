@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f6f2" />
+  <title>Daymark — Routine tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Daymark home"><span class="brand-mark">d</span><span>daymark</span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-view="today"><span class="nav-icon">◷</span> Daily tracker</button>
+        <button class="nav-item" data-view="dashboard"><span class="nav-icon">▦</span> Dashboard</button>
+      </nav>
+      <div class="side-bottom">
+        <div class="privacy-card"><span class="privacy-icon">⌑</span><div><b>Your progress, yours</b><p>Saved on this device automatically.</p></div></div>
+        <div class="profile"><div class="avatar">Y</div><div><b>Your routine</b><small>Monday – Friday</small></div><span class="profile-dot"></span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar"><div class="breadcrumb">My workspace <span>/</span> <b id="crumbLabel">Daily tracker</b></div><div class="top-date"><span class="live-dot"></span><span id="todayLabel"></span></div></header>
+
+      <section id="trackerView" class="view">
+        <div class="page-heading"><div><div class="eyebrow">YOUR WEEKDAY RHYTHM</div><h1>Make today count<span class="period">.</span></h1><p class="subtitle">A little progress, tracked one day at a time.</p></div><button class="outline-button" id="todayButton">↗ &nbsp;Back to today</button></div>
+        <div class="week-card"><div class="week-head"><div><h2>This week</h2><p>Choose a day to review or update your routine.</p></div><div class="week-range" id="weekRange"></div></div><div class="week-days" id="weekDays"></div></div>
+        <div class="day-heading"><div><div class="day-kicker" id="selectedDayLabel"></div><h2 id="selectedDateLabel"></h2></div><div class="day-progress"><div class="progress-ring" id="progressRing"><span id="progressPercent">0%</span></div><div><b id="progressCount">0 of 12 complete</b><small>daily progress</small></div></div></div>
+        <div class="routine-layout">
+          <section class="routine-card"><div class="routine-card-head"><div><h3>Your routine</h3><p>Check off each task as you wind down for the day.</p></div><span class="count-pill" id="taskCount">10 TASKS</span></div><div id="taskList" class="task-list"></div><div class="save-note"><span>✓</span> Your updates save automatically on this device.</div></section>
+          <aside class="side-column"><div class="focus-card"><div class="focus-top"><span class="focus-spark">✳</span><span class="focus-tag">TODAY'S INTENTION</span></div><h3>Show up for<br/>the life you're building.</h3><div class="focus-divider"></div><p>Consistency is made in ordinary moments. Keep going.</p><div class="focus-orbit orbit-one"></div><div class="focus-orbit orbit-two"></div></div><div class="note-card"><div class="note-icon">✎</div><div><b>A note for tomorrow</b><p>Leave a thought for your next fresh start.</p><textarea id="dailyNote" placeholder="What do you want to remember?"></textarea></div></div></aside>
+        </div>
+      </section>
+
+      <section id="dashboardView" class="view hidden">
+        <div class="page-heading"><div><div class="eyebrow">A CLEARER VIEW OF YOUR CONSISTENCY</div><h1>Your week at a glance<span class="period">.</span></h1><p class="subtitle">Small steps add up. Here's how your routine is taking shape.</p></div><button class="outline-button" id="dashboardWeekLabel"></button></div>
+        <div class="stats-grid"><article class="stat-card"><div class="stat-label">WEEKLY COMPLETION <span class="stat-icon green">↗</span></div><div class="stat-value"><span id="weeklyRate">0</span><small>%</small></div><div class="stat-foot"><span class="mini-track"><i id="weeklyBar"></i></span><span id="weeklyDone">0 tasks done</span></div></article><article class="stat-card"><div class="stat-label">BEST DAY <span class="stat-icon amber">✳</span></div><div class="stat-value word-value" id="bestDay">—</div><div class="stat-foot" id="bestDayFoot">Your top completion day</div></article><article class="stat-card"><div class="stat-label">POWER APPS LEARNING <span class="stat-icon blue">⌁</span></div><div class="stat-value"><span id="learningTotal">0</span><small>min</small></div><div class="stat-foot">of your 300 min weekly target</div></article></div>
+        <div class="dashboard-grid"><section class="panel week-overview"><div class="panel-head"><div><h2>Weekday overview</h2><p>Your completion rate by day</p></div><span class="panel-badge">MON – FRI</span></div><div class="chart-wrap"><div class="chart-y-labels"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div><div class="chart-area"><div class="chart-gridlines"><i></i><i></i><i></i><i></i><i></i></div><div class="bar-chart" id="barChart"></div></div></div></section><section class="panel category-panel"><div class="panel-head"><div><h2>Routine breakdown</h2><p>How each part of your day is going</p></div></div><div id="categoryList" class="category-list"></div></section></div>
+        <section class="panel reasons-panel"><div class="panel-head"><div><h2>Reasons & reflections</h2><p>Notes you left for incomplete tasks this week</p></div><span class="panel-badge" id="reasonCount">0 NOTES</span></div><div id="reasonList" class="reason-list"></div></section>
+      </section>
+      <footer class="footer">Built for steady days <span>·</span> Your tracker is private and saved in this browser.</footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
+
